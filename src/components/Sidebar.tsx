@@ -14,6 +14,7 @@ export default function Sidebar() {
     { path: '/', label: t.nav.home, emoji: '🏠' },
     { path: '/rezepte', label: t.nav.recipes, emoji: '🍳' },
     { path: '/aktivitaeten', label: t.nav.activities, emoji: '🎮' },
+    { path: '/shop', label: t.nav.shop, emoji: '🛍️' },
     { path: '/community', label: t.nav.community, emoji: '👨‍👩‍👧' },
     { path: '/favoriten', label: t.nav.favorites, emoji: '❤️' },
   ]

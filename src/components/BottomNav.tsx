@@ -2,19 +2,22 @@ import { useState } from 'react'
 import { useLocation, useNavigate } from 'react-router-dom'
 import { motion, AnimatePresence } from 'framer-motion'
 import { useTranslation } from '../i18n/useTranslation'
+import { useCart } from '../context/CartContext'
 
 function BottomNav() {
   const { t } = useTranslation()
   const [showMore, setShowMore] = useState(false)
+  const { count: cartCount } = useCart()
 
   const navItems = [
     { path: '/', label: t.nav.home, icon: 'home' },
     { path: '/rezepte', label: t.nav.recipes, icon: 'recipe' },
+    { path: '/shop', label: t.nav.shop, icon: 'shop' },
     { path: '/aktivitaeten', label: t.nav.activities, icon: 'activity' },
-    { path: '/community', label: t.nav.community, icon: 'community' },
   ]
 
   const moreItems = [
+    { path: '/community', label: t.nav.community, emoji: '👨‍👩‍👧' },
     { path: '/favoriten', label: t.nav.favorites, emoji: '❤️' },
     { path: '/wochenplan', label: t.nav.weeklyPlan, emoji: '📅' },
     { path: '/zutaten-check', label: t.nav.fridgeCheck, emoji: '🧊' },
@@ -49,6 +52,13 @@ function BottomNav() {
         <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke={color} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
           <circle cx="12" cy="12" r="10" fill={active ? '#8F565220' : 'none'} />
           <path d="M8 12l2 2 4-4" />
+        </svg>
+      ),
+      shop: (
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke={color} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+          <path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z" fill={active ? '#8F565220' : 'none'} />
+          <line x1="3" y1="6" x2="21" y2="6" />
+          <path d="M16 10a4 4 0 01-8 0" />
         </svg>
       ),
       community: (
@@ -128,7 +138,8 @@ function BottomNav() {
           {navItems.map(item => {
             const active = item.path === '/'
               ? location.pathname === '/'
-              : location.pathname.startsWith(item.path)
+              : location.pathname.startsWith(item.path) ||
+                (item.path === '/shop' && location.pathname === '/warenkorb')
             return (
               <button
                 key={item.path}
@@ -143,6 +154,11 @@ function BottomNav() {
                   />
                 )}
                 <NavIcon icon={item.icon} active={active} />
+                {item.icon === 'shop' && cartCount > 0 && (
+                  <span className="absolute top-0 right-1.5 min-w-[16px] h-4 px-1 rounded-full bg-tuki-rot text-white text-[10px] font-semibold flex items-center justify-center">
+                    {cartCount}
+                  </span>
+                )}
                 <span className={`text-[10px] font-medium ${active ? 'text-tuki-rot' : 'text-gray-400'}`}>
                   {item.label}
                 </span>

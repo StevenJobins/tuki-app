@@ -23,6 +23,9 @@ import LoginPage from './pages/LoginPage'
 import AccountSettingsPage from './pages/AccountSettingsPage'
 import FoodTrackerPage from './pages/FoodTrackerPage'
 import MengenPage from './pages/MengenPage'
+import ShopPage from './pages/ShopPage'
+import ProductPage from './pages/ProductPage'
+import CartPage from './pages/CartPage'
 import GastHinweis from './components/GastHinweis'
 import OfflineHinweis from './components/OfflineHinweis'
 import NotificationPrompt from './components/NotificationPrompt'
@@ -79,6 +82,9 @@ export default function App() {
             <Route path="/lebensmittel" element={<FoodTrackerPage />} />
             <Route path="/mengen" element={<MengenPage />} />
             <Route path="/anmelden" element={<LoginPage />} />
+            <Route path="/shop" element={<ShopPage />} />
+            <Route path="/shop/:handle" element={<ProductPage />} />
+            <Route path="/warenkorb" element={<CartPage />} />
           </Routes>
         </AnimatePresence>
         {!user && <GastHinweis />}

@@ -15,6 +15,41 @@ const fr: Translations = {
     alreadyCompleted: 'Déjà terminé',
   },
 
+  // Shop
+  shop: {
+    title: 'Boutique',
+    intro: 'Tout pour ta tour d\'apprentissage, à commander directement dans l\'app.',
+    sections: {
+      appExclusive: 'Seulement dans l\'app',
+      towers: 'Tours d\'apprentissage',
+      sets: 'Sets',
+      cloths: 'Tissus de démarrage',
+      accessories: 'Accessoires',
+    } as Record<string, string>,
+    from: 'dès',
+    soldOut: 'Épuisé',
+    addToCart: 'Ajouter au panier',
+    added: 'Dans le panier',
+    cart: 'Panier',
+    emptyCart: 'Ton panier est vide.',
+    toShop: 'Vers la boutique',
+    subtotal: 'Sous-total',
+    total: 'Total',
+    shippingNote: 'La livraison et les éventuels rabais sont calculés au paiement.',
+    checkout: 'Passer au paiement',
+    discountCode: 'Code de réduction',
+    apply: 'Appliquer',
+    codeNotValid: 'Ce code ne s\'applique pas à ton panier.',
+    country: 'Pays de livraison',
+    countries: { CH: 'Suisse', DE: 'Allemagne', AT: 'Autriche', LI: 'Liechtenstein' } as Record<string, string>,
+    loadError: 'La boutique n\'a pas pu être chargée. Vérifie ta connexion.',
+    retry: 'Réessayer',
+    notFound: 'Ce produit n\'existe plus.',
+    quantity: 'Quantité',
+    remove: 'Retirer',
+    secureCheckout: 'Paiement sécurisé sur tuki.ch',
+  },
+
   // Navigation
   nav: {
     home: 'Accueil',
@@ -29,6 +64,7 @@ const fr: Translations = {
     starShop: 'Boutique étoiles',
     foodTracker: 'Suivi alimentaire',
     dailyAmounts: 'Quantités/jour',
+    shop: 'Boutique',
   },
 
   // Common
