@@ -22,7 +22,9 @@ on:
 
 jobs:
   build:
-    runs-on: macos-15
+    # Xcode-27-Image von GitHub (seit Oktober 2026 GA). Apple verlangt ab
+    # April 2027 das iOS-27-SDK, sonst kommt bei jedem Upload ITMS-90725.
+    runs-on: xcode-27
     env:
       MARKETING_VERSION: ${{ github.event.inputs.version_name || '1.0.0' }}
       BUILD_NUMBER: ${{ github.run_number }}
@@ -34,7 +36,12 @@ jobs:
           node-version: '20'
 
       - name: Xcode waehlen
-        run: sudo xcode-select -s /Applications/Xcode_26.2.app
+        run: |
+          # Neueste Xcode-27-Version ohne Beta waehlen, sonst den Standard des Images
+          XC=$(ls -d /Applications/Xcode_27*.app 2>/dev/null | grep -vi beta | sort -V | tail -1)
+          if [ -n "$XC" ]; then sudo xcode-select -s "$XC"; fi
+          xcodebuild -version
+          xcodebuild -version | grep -q '^Xcode 27' || { echo "Kein Xcode 27 gefunden"; exit 1; }
 
       - name: Abhaengigkeiten
         run: npm install
