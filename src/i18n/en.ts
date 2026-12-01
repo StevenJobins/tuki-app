@@ -15,6 +15,41 @@ const en: Translations = {
     alreadyCompleted: 'Already completed',
   },
 
+  // Shop
+  shop: {
+    title: 'Shop',
+    intro: 'Everything for your learning tower, ordered right in the app.',
+    sections: {
+      appExclusive: 'App only',
+      towers: 'Learning towers',
+      sets: 'Sets',
+      cloths: 'Starter cloths',
+      accessories: 'Accessories',
+    } as Record<string, string>,
+    from: 'from',
+    soldOut: 'Sold out',
+    addToCart: 'Add to cart',
+    added: 'In your cart',
+    cart: 'Cart',
+    emptyCart: 'Your cart is empty.',
+    toShop: 'Go to shop',
+    subtotal: 'Subtotal',
+    total: 'Total',
+    shippingNote: 'Shipping and any discounts are calculated at checkout.',
+    checkout: 'Checkout',
+    discountCode: 'Discount code',
+    apply: 'Apply',
+    codeNotValid: 'This code does not apply to your cart.',
+    country: 'Ship to',
+    countries: { CH: 'Switzerland', DE: 'Germany', AT: 'Austria', LI: 'Liechtenstein' } as Record<string, string>,
+    loadError: 'The shop could not be loaded. Please check your connection.',
+    retry: 'Try again',
+    notFound: 'This product is no longer available.',
+    quantity: 'Quantity',
+    remove: 'Remove',
+    secureCheckout: 'Secure checkout on tuki.ch',
+  },
+
   // Navigation
   nav: {
     home: 'Home',
@@ -29,6 +64,7 @@ const en: Translations = {
     starShop: 'Star Shop',
     foodTracker: 'Food Tracker',
     dailyAmounts: 'Daily Amounts',
+    shop: 'Shop',
   },
 
   // Common

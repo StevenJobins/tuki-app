@@ -13,6 +13,41 @@ const de = {
     alreadyCompleted: 'Bereits abgeschlossen',
   },
 
+  // Shop
+  shop: {
+    title: 'Shop',
+    intro: 'Alles für deinen Lernturm, direkt aus der App bestellen.',
+    sections: {
+      appExclusive: 'Nur in der App',
+      towers: 'Lerntürme',
+      sets: 'Sets',
+      cloths: 'Startertücher',
+      accessories: 'Zubehör',
+    } as Record<string, string>,
+    from: 'ab',
+    soldOut: 'Ausverkauft',
+    addToCart: 'In den Warenkorb',
+    added: 'Im Warenkorb',
+    cart: 'Warenkorb',
+    emptyCart: 'Dein Warenkorb ist leer.',
+    toShop: 'Zum Shop',
+    subtotal: 'Zwischensumme',
+    total: 'Total',
+    shippingNote: 'Versand und allfällige Rabatte werden im Checkout berechnet.',
+    checkout: 'Zur Kasse',
+    discountCode: 'Rabattcode',
+    apply: 'Einlösen',
+    codeNotValid: 'Dieser Code gilt für deinen Warenkorb nicht.',
+    country: 'Lieferland',
+    countries: { CH: 'Schweiz', DE: 'Deutschland', AT: 'Österreich', LI: 'Liechtenstein' } as Record<string, string>,
+    loadError: 'Der Shop konnte nicht geladen werden. Bitte prüfe deine Verbindung.',
+    retry: 'Nochmals versuchen',
+    notFound: 'Dieses Produkt gibt es nicht mehr.',
+    quantity: 'Anzahl',
+    remove: 'Entfernen',
+    secureCheckout: 'Sicher bezahlen über tuki.ch',
+  },
+
   // Navigation
   nav: {
     home: 'Home',
@@ -27,6 +62,7 @@ const de = {
     starShop: 'Sterne-Shop',
     foodTracker: 'Lebensmittel',
     dailyAmounts: 'Tagesmengen',
+    shop: 'Shop',
   },
 
   // Common

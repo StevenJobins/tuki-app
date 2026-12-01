@@ -5,6 +5,7 @@ import App from './App'
 import { AppProvider } from './context/AppContext'
 import { AuthProvider } from './context/AuthContext'
 import { NotificationProvider } from './context/NotificationContext'
+import { CartProvider } from './context/CartContext'
 import { applyCachedContent, refreshContent, CONTENT_UPDATED_EVENT } from './data/contentStore'
 import { initNative } from './lib/native'
 import './index.css'
@@ -31,7 +32,9 @@ function Root() {
       <AuthProvider>
         <AppProvider>
           <NotificationProvider>
-            <App key={contentVersion} />
+            <CartProvider>
+              <App key={contentVersion} />
+            </CartProvider>
           </NotificationProvider>
         </AppProvider>
       </AuthProvider>
